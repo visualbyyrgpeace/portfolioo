@@ -26,7 +26,7 @@
 </div>
 <div class="cta-w"><button class="pill" id="bCta">Nút tùy chỉnh</button><p>Tùy chỉnh lời kêu gọi hành động cho dự án của bạn</p></div>
 </aside>
-<div id="bar"><button id="bPv">Xem trước</button><button id="bExp">Xuất ZIP</button><button id="bTh">Đổi nền</button></div>
+<div id="bar"><button id="bPv">Xem trước</button><button id="bPub">Lưu lên Supabase</button><button id="bExp">Xuất ZIP</button><button id="bOut">Đăng xuất</button><button id="bTh">Đổi nền</button></div>
 <main>
 <article id="canvas">
 <header><h1 id="ttl" contenteditable="true" spellcheck="false">Tên dự án của bạn</h1><p id="sub" contenteditable="true" spellcheck="false">Tên bạn · Lĩnh vực · 2026</p></header>
@@ -37,11 +37,14 @@
 <div id="md"><form id="mf"></form></div>
 <div id="note"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
 <script src="js/state.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/export.js"></script>
+<script src="js/cloud.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

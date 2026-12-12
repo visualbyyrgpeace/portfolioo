@@ -74,4 +74,4 @@ body.pv main{margin-left:0}
 #panel h3,.cta-w{display:none}
 .g{display:flex;overflow-x:auto}.g button{flex:0 0 84px;height:64px;border-top:0}
 main{margin:0;padding:64px 0 100px}#canvas header,.txt{padding-left:20px;padding-right:20px}.blk audio{margin:0 20px;width:calc(100% - 40px)}}
-body.pub #bPv,body.pub #bExp{display:none}
+body.pub #bPv,body.pub #bExp,body.pub #bPub,body.pub #bOut{display:none}
