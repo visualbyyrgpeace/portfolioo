@@ -18,10 +18,12 @@ $('#md').classList.add('on');
 $('#lx').onclick=()=>{$('#md').classList.remove('on');res(false)};
 f.onsubmit=async e=>{
 e.preventDefault();const fd=new FormData(f);
-const {error}=await sb.auth.signInWithPassword({email:fd.get('e'),password:fd.get('p')});
-if(error){$('#le').textContent='Sai email hoặc mật khẩu';return}
+try{
+const {error}=await sb.auth.signInWithPassword({email:String(fd.get('e')||'').trim(),password:fd.get('p')});
+if(error){$('#le').textContent='Supabase: '+(error.message||'Không thể đăng nhập.');return}
 if(!(await isAdmin())){await sb.auth.signOut();$('#le').textContent='Tài khoản này không có quyền chỉnh sửa';return}
 $('#md').classList.remove('on');res(true);
+}catch(err){$('#le').textContent='Lỗi kết nối: '+(err.message||String(err));}
 };
 })}
 async function uploadImg(src){
