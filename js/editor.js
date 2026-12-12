@@ -27,5 +27,5 @@ $('#bSet').onclick=()=>ask('Cài đặt dự án',[{n:'title',l:'Tên dự án',
 $('#bCta').onclick=()=>ask('Nút tùy chỉnh',[{n:'text',l:'Chữ trên nút',v:S.cta?.text||'Liên hệ tôi'},{n:'url',l:'Liên kết',v:S.cta?.url||'mailto:',p:'https://'}],d=>{S.cta=d.text.trim()?{text:d.text,url:d.url}:null;save();render()});
 $('#ttl').oninput=e=>{S.title=e.target.textContent;save()};
 $('#sub').oninput=e=>{S.sub=e.target.textContent;save()};
-$('#bPv').onclick=()=>{const p=document.body.classList.toggle('pv');$('#bPv').textContent=p?'Chỉnh sửa':'Xem trước';document.querySelectorAll('[contenteditable]').forEach(x=>x.contentEditable=!p)};
-$('#bTh').onclick=()=>{const r=document.documentElement;const d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0a0a0a';r.dataset.theme=d?'light':'dark'};
+$('#bPv').onclick=()=>{const p=document.body.classList.toggle('pv');$('#bPv').innerHTML=icon(p?'edit':'eye')+'<span>'+(p?'Chỉnh sửa':'Xem trước')+'</span>';$('#bPv').title=p?'Chỉnh sửa':'Xem trước';document.querySelectorAll('[contenteditable]').forEach(x=>x.contentEditable=!p)};
+$('#bTh').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark'};
