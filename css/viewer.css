@@ -1,28 +1,31 @@
+body.pv{--bg:#0b0b0c;--panel:#161719;--fg:#ececee;--mute:#9a9ca3;--line:#2a2b30;--hover:#232428;--accent:#4d74ff;background:var(--bg);color:var(--fg)}
+body.pub #bTh{display:none}
 #fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-#fx i{position:absolute;left:-60%;width:60%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);filter:blur(1px);opacity:0;transform:rotate(-18deg);animation:streak 16s linear infinite}
-#fx i:nth-child(1){top:18%}
-#fx i:nth-child(2){top:36%;animation-delay:-3s;animation-duration:22s}
-#fx i:nth-child(3){top:52%;animation-delay:-9s}
-#fx i:nth-child(4){top:68%;animation-delay:-5s;animation-duration:19s}
-#fx i:nth-child(5){top:84%;animation-delay:-13s;animation-duration:25s}
-#fx i:nth-child(6){top:100%;animation-delay:-7s;animation-duration:21s}
-@keyframes streak{0%{translate:0 0;opacity:0}25%,70%{opacity:.28}100%{translate:270vw -40vh;opacity:0}}
-@media (prefers-reduced-motion:reduce){#fx{display:none}}
+#fx i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.09;animation:drift 28s ease-in-out infinite alternate}
+#fx i:nth-child(1){--c:#4d74ff;left:-30vmax;top:-20vmax}
+#fx i:nth-child(2){--c:#9b5cff;right:-30vmax;top:20%;animation-duration:36s;animation-delay:-12s}
+#fx i:nth-child(3){--c:#28b8c8;left:10%;bottom:-45vmax;animation-duration:44s;animation-delay:-20s}
+@keyframes drift{to{translate:14vw 10vh;scale:1.25}}
+@media (prefers-reduced-motion:reduce){#fx i,#gauge i{animation:none!important;transition:none!important}}
 #gauge,#rail{display:none}
 body.pv #gauge,body.pv #rail{display:flex}
 body.pv main{padding-left:96px;padding-right:112px}
 body.pv #canvas{max-width:max(var(--w),1400px)}
-#gauge{position:fixed;left:24px;top:110px;bottom:48px;width:56px;z-index:4;pointer-events:none}
-#gauge .trk{position:relative;width:18px;height:100%;background:repeating-linear-gradient(to bottom,var(--mute) 0 1px,transparent 1px 10px)}
-#gauge .fill{position:absolute;left:0;top:0;width:18px;height:calc(var(--p,0)*100%);background:repeating-linear-gradient(to bottom,var(--accent) 0 3px,transparent 3px 10px)}
-#gauge output{position:absolute;left:24px;top:calc(var(--p,0)*100%);translate:0 -50%;font-size:12px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
-#rail{position:fixed;right:20px;top:50%;translate:0 -50%;flex-direction:column;gap:18px;z-index:7}
-.it{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:72px}
-.it>button{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+#gauge{position:fixed;left:24px;top:50%;translate:0 -50%;height:min(440px,60vh);width:64px;z-index:4;pointer-events:none;flex-direction:column;justify-content:space-between}
+#gauge i{display:block;width:30px;height:2px;border-radius:2px;background:#ffffff38;transform-origin:left;transition:scale .5s cubic-bezier(.3,1.8,.5,1),background .3s}
+#gauge i.on{background:var(--accent)}
+#gauge i.now{background:#fff;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{opacity:.45}}
+#gauge output{position:absolute;left:36px;top:calc(var(--p,0)*100%);translate:0 -50%;font-size:11px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;transition:top .35s ease-out}
+#rail{position:fixed;left:var(--rx,auto);top:90px;width:104px;align-items:center;flex-direction:column;gap:22px;z-index:7}
+.it{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:80px}
+.it>button{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:0;background:#fff;color:#17181b;overflow:hidden}
+.it:last-child>button{background:var(--accent);color:#fff}
+.it>button{transition:scale .2s}
+.it:hover>button{scale:1.08}
 .it.on>button{background:var(--accent);border-color:var(--accent);color:#fff}
-.it>small{font-size:11px;color:var(--mute)}
+.it>small{font-size:11px;font-weight:600;color:var(--mute);text-align:center}
 .pop{position:absolute;right:100%;top:0;padding-right:12px;visibility:hidden;opacity:0;translate:8px 0;transition:.18s}
-.it:nth-child(n+3) .pop{top:auto;bottom:0}
 .it.on .pop{visibility:visible;opacity:1;translate:0 0}
 .card{width:300px;max-height:75vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .card h4{margin:0 0 10px;font-size:16px}
@@ -37,9 +40,9 @@ body.pv #canvas{max-width:max(var(--w),1400px)}
 .card .face{height:264px;border-radius:10px;overflow:hidden;background:var(--hover);font-size:64px;margin-bottom:14px}
 @media(max-width:800px){
 body.pv main{padding:72px 10px 120px}
-#gauge{left:2px;width:6px}#gauge .trk,#gauge .fill{width:6px}#gauge output{display:none}
-#rail{top:auto;bottom:0;left:0;right:0;translate:none;flex-direction:row;justify-content:space-around;background:var(--panel);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+#gauge{left:1px;width:8px}#gauge i{width:8px}#gauge output{display:none}
+#rail{top:auto;bottom:0;left:0;right:0;width:auto;flex-direction:row;justify-content:space-around;background:var(--panel);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
 .it{position:static}
-.pop,.it:nth-child(n+3) .pop{position:fixed;left:12px;right:12px;top:auto;bottom:100px;padding:0}
+.pop{position:fixed;left:12px;right:12px;top:auto;bottom:100px;padding:0}
 .card{width:100%;max-height:65vh}
 .card .face{width:200px;height:200px;margin-inline:auto;margin-bottom:14px}}
