@@ -46,3 +46,8 @@ body.pv main{padding:72px 10px 120px}
 .pop{position:fixed;left:12px;right:12px;top:auto;bottom:100px;padding:0}
 .card{width:100%;max-height:65vh}
 .card .face{width:200px;height:200px;margin-inline:auto;margin-bottom:14px}}
+#md form.prof{width:min(480px,94vw);max-height:90vh;overflow:auto}
+#md textarea{width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;font:inherit;resize:vertical}
+.av{display:flex;align-items:center;gap:14px}
+.av img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--hover)}
+.av button{border:1px solid var(--line);background:none;border-radius:8px;padding:8px 16px}
