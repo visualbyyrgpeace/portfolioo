@@ -1,0 +1,14 @@
+{
+  "title": "Tên dự án của bạn",
+  "sub": "Tên bạn · Lĩnh vực · 2026",
+  "bg": "#ffffff",
+  "gap": 16,
+  "w": 860,
+  "cta": { "text": "Liên hệ tôi", "url": "mailto:ban@example.com" },
+  "blocks": [
+    { "t": "img", "src": "images/mau-1.svg" },
+    { "t": "text", "h": true, "v": "Giới thiệu dự án" },
+    { "t": "text", "v": "Viết vài dòng về bối cảnh, vai trò của bạn và kết quả đạt được." },
+    { "t": "grid", "srcs": ["images/mau-2.svg", "images/mau-3.svg"] }
+  ]
+}
